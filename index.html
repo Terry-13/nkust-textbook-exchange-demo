@@ -3,84 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f5">
-  <meta name="description" content="國立高雄科技大學二手教科書交換平台展示版">
-  <title>高科大二手教科書交換</title>
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="國立高雄科技大學學生專屬二手教科書交換平台">
+  <title>高科大二手教科書交換｜讓知識繼續流動</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#top" aria-label="高科大二手教科書交換首頁">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-          <path d="M5 14c7-2 13-1 19 3v19c-6-4-12-5-19-3V14Zm38 0c-7-2-13-1-19 3v19c6-4 12-5 19-3V14Z" fill="#f2a06b"/>
-          <path d="M8 18c5-1 9 0 13 2M8 24c5-1 9 0 13 2m19-8c-5-1-9 0-13 2m13 4c-5-1-9 0-13 2" fill="none" stroke="#fff9ef" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="m24 4 1.6 3.4 3.7.5-2.7 2.6.7 3.7-3.3-1.8-3.3 1.8.7-3.7-2.7-2.6 3.7-.5L24 4Z" fill="#f4d46a"/>
-          <path d="M8 40c5-2 10-2 16 1 6-3 11-3 16-1" fill="none" stroke="#8cc8e6" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </span>
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 12.5c6.6-1.8 12.3-.6 17 3.3v21c-4.7-3.9-10.4-5.1-17-3.3v-21Zm34 0c-6.6-1.8-12.3-.6-17 3.3v21c4.7-3.9 10.4-5.1 17-3.3v-21Z"/><path d="M11 19c4-.7 7.2.1 10 2m-10 4c4-.7 7.2.1 10 2m16-8c-4-.7-7.2.1-10 2m10 2c-4-.7-7.2.1-10 2"/></svg></span>
       <span class="brand-name">高科大二手教科書交換<small>NKUST TEXTBOOK EXCHANGE</small></span>
     </a>
     <nav class="nav-links" aria-label="主要導覽">
-      <a href="#books">找教科書</a>
-      <button class="nav-button" id="exchangeNav">交換流程</button>
-      <button class="button button-small button-outline" id="manageOpen">展示管理</button>
+      <a href="#books">探索教科書</a><a href="#how">交換指南</a>
+      <button class="nav-link" id="accountOpen" hidden>我的交換</button>
+      <button class="button button-dark button-small" id="loginButton">學校帳戶登入 <span aria-hidden="true">↗</span></button>
+      <button class="button button-outline button-small" id="logoutButton" hidden>登出</button>
     </nav>
   </header>
 
-  <main id="top" class="shell">
-    <div class="demo-banner"><span class="demo-dot"></span>互動展示版・使用範例資料，不會真的刊登或聯絡同學</div>
+  <aside class="sidebar" aria-label="教科書分類">
+    <p class="sidebar-label">EXPLORE BOOKS</p>
+    <button class="category active" data-category="all"><span>全部教科書</span><small>ALL</small></button>
+    <p class="sidebar-label sidebar-subtitle">依領域探索</p>
+    <button class="category" data-category="工程資訊"><span>工程・資訊</span><small>01</small></button>
+    <button class="category" data-category="商管設計"><span>商管・設計</span><small>02</small></button>
+    <button class="category" data-category="語文通識"><span>語文・通識</span><small>03</small></button>
+    <button class="category" data-category="理學"><span>理學・自然</span><small>04</small></button>
+    <div class="sidebar-card"><span>GOOD BOOKS<br>DESERVE<br>ANOTHER LIFE.</span><i>✳</i><small>高科大校園教科書循環</small></div>
+    <a class="sidebar-help" href="#how">交換流程與安全提醒 <span>↗</span></a>
+  </aside>
 
+  <main id="top" class="main-content">
+    <div class="demo-banner"><span class="demo-dot"></span>展示預覽・正式登入設定完成後，將切換為高科大信箱限定的共用平台</div>
     <section class="hero">
+      <div class="hero-grain" aria-hidden="true"></div>
       <div class="hero-copy">
-        <p class="eyebrow">NKUST STUDENTS ONLY</p>
-        <h1>讓教科書，遇見<br><em>下一位需要它的人。</em></h1>
-        <p>高科大同學專屬的教科書交換空間。看看上架、洽談與交換完成後的流程。</p>
-        <a class="button button-primary hero-cta" href="#books">開始逛教科書 <span aria-hidden="true">↘</span></a>
+        <div class="hero-kicker"><span class="live-dot"></span> 國立高雄科技大學學生社群</div>
+        <h1>讓知識繼續<br><em>流動。</em></h1>
+        <p>找到下一門課需要的教科書，讓用過的好書，遇見下一位需要它的人。</p>
+        <div class="hero-actions"><a class="button button-light" href="#books">開始探索 <span>↓</span></a><button class="text-link" id="heroListButton">刊登一本教科書 <span>↗</span></button></div>
+        <div class="hero-footnote"><span>01 — 05 校區</span><i></i><span>學生信箱驗證</span><i></i><span>校園安心面交</span></div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="sun"></div><div class="art-book art-book-one">資料結構</div>
-        <div class="art-book art-book-two">微積分</div><div class="art-book art-book-three">普通物理</div>
-        <span class="spark">✳</span>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="book-stack"><div class="book book-back"><small>ENGINEERING</small><b>工程<br>數學</b><span>NKUST · 2025</span></div><div class="book book-mid"><small>COMPUTER SCIENCE</small><b>資料<br>結構</b><span>SECOND EDITION</span></div><div class="book book-front"><small>GENERAL STUDIES</small><b>讓知識<br>繼續流動</b><span>BOOKS FIND NEW READERS</span></div></div>
+        <div class="float-note note-top"><span>01</span> CAMPUS EXCHANGE</div><div class="float-note note-bottom">一本好書，值得再讀一次 <span>✳</span></div>
       </div>
+      <div class="hero-index">KAOHSIUNG, TAIWAN <span>NKUST / BOOK EXCHANGE</span></div>
     </section>
 
-    <section class="search-panel" aria-label="搜尋教科書">
-      <form id="searchForm" class="search-form">
-        <label class="searchbox"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="搜尋書名、ISBN、作者或課程"></label>
-        <button class="button button-primary" type="submit">搜尋</button>
-      </form>
-      <div class="filter-row"><span>快速瀏覽</span>
-        <button class="chip active" data-filter="available">可交換</button>
-        <button class="chip" data-filter="reserved">洽談中</button>
-        <button class="chip" data-filter="exchanged">已交換</button>
-        <button class="chip" data-filter="all">全部教科書</button>
-      </div>
+    <div class="news-ticker"><span class="ticker-label"><i></i> CAMPUS NOTES</span><span class="ticker-message">讓每一本好書繼續陪伴下一位高科大同學</span><a href="#how">查看平台使用方式 <b>↗</b></a></div>
+
+    <section class="trust-strip"><div><span class="trust-icon">✳</span><p><b>高科大帳戶限定</b><small>以 @nkust.edu.tw 信箱驗證</small></p></div><div><span class="trust-icon">↗</span><p><b>校園面交優先</b><small>選擇熟悉的校區與公共空間</small></p></div><div><span class="trust-icon">↻</span><p><b>讓教科書循環</b><small>交換、轉讓，延續每一本書的價值</small></p></div><div class="trust-stamp">MADE FOR<br><b>NKUST</b></div></section>
+
+    <section class="catalog section-wrap" id="books">
+      <div class="catalog-top"><div><p class="eyebrow">THE CAMPUS BOOKSHELF <span>— 01</span></p><h2>下一本好書，<br class="mobile-break">也許就在這裡。</h2></div><button class="button button-dark list-cta" id="listButton">＋ 刊登教科書</button></div>
+      <form id="searchForm" class="search-form"><span class="search-symbol" aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="搜尋書名、ISBN、作者或課程" aria-label="搜尋教科書"><button class="search-submit" type="submit">搜尋 <span>↗</span></button></form>
+      <div class="catalog-controls"><div class="filter-row" role="group" aria-label="教科書狀態篩選"><button class="chip active" data-filter="available">可交換</button><button class="chip" data-filter="reserved">洽談中</button><button class="chip" data-filter="exchanged">已交換</button><button class="chip" data-filter="all">全部刊登</button></div><div class="catalog-tools"><label class="free-filter"><input type="checkbox" id="freeOnly"> 只看免費</label><label class="sort-label" for="sortBooks">排序</label><select id="sortBooks" class="sort-select"><option value="newest">最新刊登</option><option value="price-low">價格由低到高</option><option value="title">書名 A–Z</option></select><div class="view-toggle" role="group" aria-label="切換檢視方式"><button class="view-button active" data-view="grid" aria-label="卡片檢視">▦</button><button class="view-button" data-view="list" aria-label="清單檢視">☰</button></div></div><span id="resultCount" class="result-count"></span></div>
+      <section class="book-grid" id="bookGrid" aria-live="polite"></section>
+      <div class="catalog-foot"><span>每一筆刊登皆由高科大信箱驗證使用者建立</span><a href="#how">了解交換方式 <span>↗</span></a></div>
     </section>
 
-    <section id="books" class="section-heading">
-      <div><p class="eyebrow">NKUST BOOKSHELF</p><h2 id="listHeading">高科大最近上架</h2></div>
-      <span class="result-count" id="resultCount"></span>
-    </section>
-    <section class="book-grid" id="bookGrid" aria-live="polite"></section>
+    <section class="guide" id="how"><div class="section-wrap guide-inner"><div class="guide-heading"><p class="eyebrow">A BETTER WAY TO PASS IT ON <span>— 02</span></p><h2>簡單幾步，<br><em>好書找到下一站。</em></h2><p>從搜尋到面交，每一步都清楚透明。</p></div><div class="guide-steps"><article><span class="step-index">01</span><div><h3>找到你需要的版本</h3><p>依書名、ISBN、作者或課程搜尋，先確認版次與書況。</p></div><span class="step-arrow">↘</span></article><article><span class="step-index">02</span><div><h3>向刊登同學提出詢問</h3><p>登入高科大帳戶，傳送交換意願並開始確認細節。</p></div><span class="step-arrow">↘</span></article><article><span class="step-index">03</span><div><h3>約在校園，完成交接</h3><p>選擇人多明亮的校園公共空間，完成後更新刊登狀態。</p></div><span class="step-arrow">✓</span></article></div></div></section>
 
-    <section id="exchange" class="flow-section">
-      <div class="section-heading"><div><p class="eyebrow">SIMPLE CAMPUS EXCHANGE</p><h2>交換流程，一目了然</h2></div></div>
-      <div class="flow-grid">
-        <article class="flow-card"><span class="flow-number">01</span><div class="flow-icon">⌕</div><h3>找到需要的教科書</h3><p>以書名、ISBN、作者或課程搜尋，查看版本與書況。</p></article>
-        <article class="flow-card"><span class="flow-number">02</span><div class="flow-icon">↗</div><h3>提出交換詢問</h3><p>向刊登者表達意願，書籍狀態會顯示為「洽談中」。</p></article>
-        <article class="flow-card"><span class="flow-number">03</span><div class="flow-icon">✓</div><h3>完成校園交換</h3><p>確認面交後，刊登者可將狀態更新為「已交換」。</p></article>
-      </div>
-    </section>
-
-    <section class="bottom-cta"><div><p class="eyebrow">MADE FOR NKUST</p><h2>讓每一本教科書，繼續發揮價值。</h2><p>這是互動展示版，透過「展示管理」可試著切換狀態或新增範例書籍。</p></div><button class="button button-primary" id="manageOpenBottom">試用展示管理</button></section>
+    <section class="closing section-wrap"><div class="closing-mark">NKUST <span>✳</span></div><div><p class="eyebrow">PASS KNOWLEDGE FORWARD</p><h2>一本教科書的下一章，<br>由你開始。</h2></div><button class="button button-light" id="closingListButton">刊登一本好書 <span>↗</span></button></section>
   </main>
 
-  <footer><span>讓好書繼續陪伴下一位高科大同學。</span><span>國立高雄科技大學限定｜互動展示版</span></footer>
+  <footer><a class="footer-brand" href="#top">高科大二手教科書交換</a><span>國立高雄科技大學學生信箱驗證｜校園教科書循環平台</span><span>NKUST · TEXTBOOK EXCHANGE</span></footer>
 
   <dialog id="bookDialog" class="modal"></dialog>
-  <dialog id="manageDialog" class="modal manage-modal"></dialog>
+  <dialog id="listingDialog" class="modal form-modal"></dialog>
+  <dialog id="accountDialog" class="modal form-modal"></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
