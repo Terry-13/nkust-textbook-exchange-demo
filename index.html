@@ -30,11 +30,15 @@
   <aside class="sidebar" aria-label="教科書分類">
     <p class="sidebar-label">EXPLORE BOOKS</p>
     <button class="category active" data-category="all"><span>全部教科書</span><small>ALL</small></button>
-    <p class="sidebar-label sidebar-subtitle">依領域探索</p>
-    <button class="category" data-category="工程資訊"><span>工程・資訊</span><small>01</small></button>
-    <button class="category" data-category="商管設計"><span>商管・設計</span><small>02</small></button>
-    <button class="category" data-category="語文通識"><span>語文・通識</span><small>03</small></button>
-    <button class="category" data-category="理學"><span>理學・自然</span><small>04</small></button>
+    <p class="sidebar-label sidebar-subtitle">依學科領域探索</p>
+    <p class="subject-heading">數理基礎</p>
+    <button class="category" data-category="數學與微積分"><span>數學・微積分</span><small>01</small></button><button class="category" data-category="物理"><span>物理</span><small>02</small></button><button class="category" data-category="化學與材料"><span>化學・材料</span><small>03</small></button>
+    <p class="subject-heading">工程與科技</p>
+    <button class="category" data-category="資訊與程式"><span>資訊・程式設計</span><small>04</small></button><button class="category" data-category="電機與電子"><span>電機・電子</span><small>05</small></button><button class="category" data-category="機械與自動化"><span>機械・自動化</span><small>06</small></button><button class="category" data-category="土木與營建"><span>土木・營建</span><small>07</small></button><button class="category" data-category="化工與環境"><span>化工・環境</span><small>08</small></button>
+    <p class="subject-heading">商業與管理</p>
+    <button class="category" data-category="經濟與商業"><span>經濟・商業</span><small>09</small></button><button class="category" data-category="管理與行銷"><span>管理・行銷</span><small>10</small></button><button class="category" data-category="會計與金融"><span>會計・金融</span><small>11</small></button><button class="category" data-category="物流與航運"><span>物流・航運</span><small>12</small></button>
+    <p class="subject-heading">語文與專業課程</p>
+    <button class="category" data-category="語言課程"><span>語言課程</span><small>13</small></button><button class="category" data-category="設計與創意"><span>設計・創意</span><small>14</small></button><button class="category" data-category="海洋與漁業"><span>海洋・漁業</span><small>15</small></button><button class="category" data-category="其他課程"><span>其他課程／跨領域</span><small>＋</small></button>
     <div class="sidebar-card"><span>GOOD BOOKS<br>DESERVE<br>ANOTHER LIFE.</span><i>✳</i><small>高科大校園教科書循環</small></div>
     <a class="sidebar-help" href="#how">交換流程與安全提醒 <span>↗</span></a>
   </aside>
@@ -65,6 +69,9 @@
     <section class="catalog section-wrap" id="books">
       <div class="catalog-top"><div><p class="eyebrow">THE CAMPUS BOOKSHELF <span>— 01</span></p><h2>下一本好書，<br class="mobile-break">也許就在這裡。</h2></div><button class="button button-dark list-cta" id="listButton">＋ 刊登教科書</button></div>
       <form id="searchForm" class="search-form"><span class="search-symbol" aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="搜尋書名、ISBN、作者或課程" aria-label="搜尋教科書"><button class="search-submit" type="submit">搜尋 <span>↗</span></button></form>
+      
+      
+      <label class="mobile-category-filter">依學科領域篩選<select id="mobileCategory"><option value="all">全部教科書</option><option>數學與微積分</option><option>物理</option><option>化學與材料</option><option>資訊與程式</option><option>電機與電子</option><option>機械與自動化</option><option>土木與營建</option><option>化工與環境</option><option>經濟與商業</option><option>管理與行銷</option><option>會計與金融</option><option>物流與航運</option><option>語言課程</option><option>設計與創意</option><option>海洋與漁業</option><option>其他課程</option></select></label>
       <div class="catalog-controls"><div class="filter-row" role="group" aria-label="教科書狀態篩選"><button class="chip active" data-filter="available">可交換</button><button class="chip" data-filter="reserved">洽談中</button><button class="chip" data-filter="exchanged">已交換</button><button class="chip" data-filter="all">全部刊登</button></div><div class="catalog-tools"><label class="free-filter"><input type="checkbox" id="freeOnly"> 只看免費</label><label class="sort-label" for="sortBooks">排序</label><select id="sortBooks" class="sort-select"><option value="newest">最新刊登</option><option value="price-low">價格由低到高</option><option value="title">書名 A–Z</option></select><div class="view-toggle" role="group" aria-label="切換檢視方式"><button class="view-button active" data-view="grid" aria-label="卡片檢視">▦</button><button class="view-button" data-view="list" aria-label="清單檢視">☰</button></div></div><span id="resultCount" class="result-count"></span></div>
       <section class="book-grid" id="bookGrid" aria-live="polite"></section>
       <div class="catalog-foot"><span>每一筆刊登皆由高科大信箱驗證使用者建立</span><a href="#how">了解交換方式 <span>↗</span></a></div>
