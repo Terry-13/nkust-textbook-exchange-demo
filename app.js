@@ -171,7 +171,10 @@
     } else if (!session || !schoolEmail(session.user?.email)) {
       books = [];
     } else {
-      try { books = await api("/books?select=*&order=created_at.desc&limit=300"); }
+      try {
+        books = await api("/books?select=*&order=created_at.desc&limit=300");
+        await Promise.all(books.map(async book => { if (book.cover_path) book.cover_url = await signedCover(book.cover_path); }));
+      }
       catch (error) { books = []; toast(error.message, "warning"); }
     }
     renderBooks();
@@ -183,19 +186,36 @@
     } catch (_) { return structuredClone(demoBooks); }
   }
   function saveDemoBooks() { localStorage.setItem(STORAGE_KEY, JSON.stringify(books)); }
+  const subjectMatchers = {
+    "數學與微積分": /數學|微積分|統計|線性代數|工程數學/,
+    "物理": /物理|力學|電磁學|熱力學/,
+    "化學與材料": /化學|材料|高分子|冶金/,
+    "資訊與程式": /資訊|程式|計算機|資料結構|演算法|資料庫|網路|人工智慧|AI/,
+    "電機與電子": /電機|電子|電路|半導體|控制|通訊|電磁/,
+    "機械與自動化": /機械|自動化|機器人|模具|車輛|冷凍空調/,
+    "土木與營建": /土木|營建|結構|測量|工程材料/,
+    "化工與環境": /化工|化學工程|環境|安全衛生|程序/,
+    "經濟與商業": /經濟|商業|貿易|企業/,
+    "管理與行銷": /管理|行銷|人力資源|組織|策略/,
+    "會計與金融": /會計|金融|財務|保險|稅務|投資/,
+    "物流與航運": /物流|運籌|供應鏈|航運|航海|船舶|海事/,
+    "語言課程": /英文|英語|日文|日語|德文|語言|寫作/,
+    "設計與創意": /設計|創意|美學|互動設計/,
+    "海洋與漁業": /海洋|漁業|水產|養殖|海洋環境/,
+    "其他課程": /.*/
+  };
   function matchingCategory(book) {
     if (category === "all") return true;
+    const subject = String(book.subject || "");
     const course = String(book.course || "");
-    return course.includes(category) || (category === "商管設計" && /經濟|管理|設計|行銷/.test(course)) ||
-      (category === "工程資訊" && /工程|資訊|電機|機械|程式|資料結構/.test(course)) ||
-      (category === "語文通識" && /語文|英文|通識|文學|歷史/.test(course)) ||
-      (category === "理學" && /物理|數學|化學|生物|微積分/.test(course));
+    if (subject) return subject === category;
+    return subjectMatchers[category]?.test(course) || false;
   }
   function visibleBooks() {
     let result = books.filter(book =>
       (filter === "all" || book.status === filter) && matchingCategory(book) &&
       (!freeOnly || Number(book.price) === 0) &&
-      (`${book.title} ${book.author} ${book.isbn} ${book.course}`.toLowerCase().includes(searchText.toLowerCase()))
+      (`${book.title} ${book.author} ${book.isbn} ${book.course} ${book.subject || ""}`.toLowerCase().includes(searchText.toLowerCase()))
     );
     const sorting = document.querySelector("#sortBooks").value;
     if (sorting === "price-low") result.sort((a,b) => Number(a.price) - Number(b.price));
@@ -220,7 +240,7 @@
       const seller = isConfigured ? "高科大同學" : (book.seller || "高科大同學");
       return `<article class="book-card">
         <button class="card-open" data-open-book="${escapeHtml(book.id)}" aria-label="查看${escapeHtml(book.title)}詳情">
-          <div class="cover cover-${color}"><span class="cover-label">${escapeHtml(book.course || "NKUST TEXTBOOK")}</span><strong>${escapeHtml(book.title)}</strong><span class="cover-isbn">${escapeHtml(book.isbn || "CAMPUS EDITION")}</span></div>
+          <div class="cover cover-${color}">${book.cover_url ? `<img src="${escapeHtml(book.cover_url)}" alt="${escapeHtml(book.title)}封面" loading="lazy">` : ""}<span class="cover-label">${escapeHtml(book.course || "NKUST TEXTBOOK")}</span><strong>${escapeHtml(book.title)}</strong><span class="cover-isbn">${escapeHtml(book.isbn || "CAMPUS EDITION")}</span></div>
           <div class="book-info"><div class="book-title-row"><h3>${escapeHtml(book.title)}</h3><span class="badge ${escapeHtml(book.status)}">${status}</span></div>
           <p>${escapeHtml(book.author || "作者未填")} · ${escapeHtml(book.course || "課程未填")}</p><div class="book-meta"><span>${escapeHtml(book.condition || "書況未填")}</span><strong>${Number(book.price) === 0 ? "免費 / 可議" : `NT$ ${Number(book.price)}`}</strong></div><small>刊登者 ${escapeHtml(seller)}</small></div>
         </button>
@@ -234,7 +254,7 @@
     const dialog = document.querySelector("#bookDialog");
     const color = Number(book.color ?? 0) % 6;
     dialog.innerHTML = `<button class="modal-close" data-close aria-label="關閉">×</button><div class="detail-layout">
-      <div class="detail-cover cover-${color}"><span class="cover-label">${escapeHtml(book.course || "NKUST TEXTBOOK")}</span><strong>${escapeHtml(book.title)}</strong><span class="cover-isbn">${escapeHtml(book.isbn || "CAMPUS EDITION")}</span></div>
+      <div class="detail-cover cover-${color}">${book.cover_url ? `<img src="${escapeHtml(book.cover_url)}" alt="${escapeHtml(book.title)}封面">` : ""}<span class="cover-label">${escapeHtml(book.course || "NKUST TEXTBOOK")}</span><strong>${escapeHtml(book.title)}</strong><span class="cover-isbn">${escapeHtml(book.isbn || "CAMPUS EDITION")}</span></div>
       <div class="detail-copy"><span class="badge ${escapeHtml(book.status)}">${statusNames[book.status] || "可交換"}</span><p class="eyebrow">TEXTBOOK DETAILS</p><h2>${escapeHtml(book.title)}</h2><p class="detail-author">${escapeHtml(book.author || "作者未填")} · ${escapeHtml(book.course || "課程未填")}</p>
       <div class="price">${Number(book.price) ? `NT$ ${Number(book.price)}` : "免費／可議"}</div>
       <dl class="facts"><div><dt>ISBN</dt><dd>${escapeHtml(book.isbn || "未提供")}</dd></div><div><dt>書況</dt><dd>${escapeHtml(book.condition || "未填")}</dd></div><div><dt>校區</dt><dd>${escapeHtml(book.campus || "與刊登者確認")}</dd></div></dl>
@@ -250,28 +270,70 @@
     dialog.innerHTML = `<button class="modal-close" data-close aria-label="關閉">×</button><p class="eyebrow">LIST A TEXTBOOK</p><h2>讓好書找到下一位讀者</h2><p class="modal-lead">${isConfigured ? "刊登資訊會提供給已登入的高科大信箱使用者查看。" : "展示預覽模式：刊登只會存在這個瀏覽器。"}</p>
       <form id="listingForm"><label class="wide">教科書名稱 *<input name="title" maxlength="120" placeholder="例如：資料結構與演算法" required></label>
       <label>作者<input name="author" maxlength="120" placeholder="作者姓名"></label><label>ISBN<input name="isbn" maxlength="20" placeholder="ISBN 編號"></label>
-      <label>課程／領域<input name="course" maxlength="100" placeholder="例如：工程資訊｜資料結構"></label><label>書況<select name="condition"><option>良好</option><option>全新</option><option>普通</option><option>有使用痕跡</option></select></label>
+      <label>課程學科 *<select name="subject" required><option value="">請選擇</option>${Object.keys(subjectMatchers).map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join("")}</select></label><label>課程名稱<input name="course" maxlength="100" placeholder="例如：資料結構"></label>
+      <label class="wide">教科書封面照片<input name="cover" type="file" accept="image/jpeg,image/png,image/webp" capture="environment"><small>可用手機拍攝實體書，或選取裝置中的圖片。請上傳自己拍攝或已取得使用許可的圖片，勿使用未授權網路圖片。JPEG、PNG 或 WebP，最多 5 MB。</small><span id="coverPreview" class="cover-preview" hidden></span></label>
+      <label>書況<select name="condition"><option>良好</option><option>全新</option><option>普通</option><option>有使用痕跡</option></select></label>
       <label>價格（填 0 為免費／可議）<input name="price" type="number" min="0" max="100000" value="0" required></label><label>方便面交校區<input name="campus" maxlength="30" placeholder="例如：建工校區"></label>
       <label class="wide">補充說明<textarea name="note" maxlength="1000" placeholder="說明書況、筆記、可面交時間等"></textarea></label><button class="button button-dark" type="submit">刊登教科書 ↗</button></form>`;
     dialog.showModal();
   }
   async function submitListing(event) {
     event.preventDefault();
-    const values = Object.fromEntries(new FormData(event.target).entries());
+    const form = event.target;
+    const values = Object.fromEntries(new FormData(form).entries());
+    let coverFile = values.cover;
     const price = Number(values.price);
     if (!values.title.trim() || !Number.isInteger(price) || price < 0 || price > 100000) return toast("請確認教科書名稱與價格。", "warning");
-    const book = { title: values.title.trim(), author: values.author.trim(), isbn: values.isbn.trim(), course: values.course.trim(), condition: values.condition, price, campus: values.campus.trim(), note: values.note.trim(), status: "available" };
+    if (coverFile?.size && (!/^image\/(jpeg|png|webp)$/.test(coverFile.type) || coverFile.size > 5 * 1024 * 1024)) return toast("封面請使用 JPEG、PNG 或 WebP，且不超過 5 MB。", "warning");
+    if (coverFile?.size) coverFile = await compressCover(coverFile);
+    const book = { title: values.title.trim(), author: values.author.trim(), isbn: values.isbn.trim(), subject: values.subject, course: values.course.trim(), condition: values.condition, price, campus: values.campus.trim(), note: values.note.trim(), status: "available" };
     if (isConfigured) {
       book.seller_id = session.user.id;
-      try { await api("/books", { method: "POST", body: JSON.stringify(book) }); }
-      catch (error) { toast(error.message, "warning"); return; }
+      try {
+        if (coverFile?.size) book.cover_path = await uploadCover(coverFile);
+        await api("/books", { method: "POST", body: JSON.stringify(book) });
+      }
+      catch (error) { if (book.cover_path) await deleteCover(book.cover_path); toast(error.message, "warning"); return; }
     } else {
       book.id = `demo-${Date.now()}`; book.seller = "展示範例"; book.color = books.length % 6;
+      if (coverFile?.size) book.cover_url = await fileAsDataUrl(coverFile);
       books.unshift(book); saveDemoBooks();
     }
     document.querySelector("#listingDialog").close();
     await refreshBooks();
     toast("教科書已刊登");
+  }
+  async function compressCover(file) {
+    try {
+      const image = await createImageBitmap(file);
+      const scale = Math.min(1, 1400 / Math.max(image.width, image.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(image.width * scale); canvas.height = Math.round(image.height * scale);
+      canvas.getContext("2d").drawImage(image, 0, 0, canvas.width, canvas.height); image.close();
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/webp", 0.82));
+      return blob ? new File([blob], "textbook-cover.webp", { type: "image/webp" }) : file;
+    } catch (_) { return file; }
+  }
+  function fileAsDataUrl(file) { return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = () => reject(new Error("讀取封面圖片失敗。")); reader.readAsDataURL(file); }); }
+  async function uploadCover(file) {
+    const ext = file.type === "image/png" ? "png" : file.type === "image/webp" ? "webp" : "jpg";
+    const path = `${session.user.id}/${crypto.randomUUID()}.${ext}`;
+    const token = await accessToken();
+    const response = await fetch(`${CONFIG.supabaseUrl.replace(/\/$/, "")}/storage/v1/object/book-covers/${path}`, { method: "POST", headers: { apikey: CONFIG.publishableKey, Authorization: `Bearer ${token}`, "Content-Type": file.type, "x-upsert": "false" }, body: file });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.message || "封面上傳失敗。請確認資料庫已設定 book-covers 圖片空間與權限。");
+    return path;
+  }
+  async function deleteCover(path) {
+    try { const token = await accessToken(); await fetch(`${CONFIG.supabaseUrl.replace(/\/$/, "")}/storage/v1/object/book-covers/${path}`, { method: "DELETE", headers: { apikey: CONFIG.publishableKey, Authorization: `Bearer ${token}` } }); } catch (_) { /* Best-effort cleanup. */ }
+  }
+  async function signedCover(path) {
+    if (!path || !isConfigured) return null;
+    const token = await accessToken();
+    const response = await fetch(`${CONFIG.supabaseUrl.replace(/\/$/, "")}/storage/v1/object/sign/book-covers/${path}`, { method: "POST", headers: { apikey: CONFIG.publishableKey, Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ expiresIn: 3600 }) });
+    if (!response.ok) return null;
+    const result = await response.json();
+    return `${CONFIG.supabaseUrl.replace(/\/$/, "")}/storage/v1${result.signedURL}`;
   }
   async function createRequest(book) {
     if (isConfigured && (!session || !schoolEmail(session.user?.email))) { login(); return; }
@@ -333,8 +395,10 @@
     });
     document.querySelector(".sidebar").addEventListener("click", event => {
       const button = event.target.closest("[data-category]"); if (!button) return;
-      category = button.dataset.category; document.querySelectorAll("[data-category]").forEach(item => item.classList.toggle("active", item === button)); renderBooks();
+      category = button.dataset.category; document.querySelectorAll("[data-category]").forEach(item => item.classList.toggle("active", item === button));
+      document.querySelector("#mobileCategory").value = category; renderBooks();
     });
+    document.querySelector("#mobileCategory").addEventListener("change", event => { category = event.target.value; document.querySelectorAll("[data-category]").forEach(item => item.classList.toggle("active", item.dataset.category === category)); renderBooks(); });
     document.querySelector("#freeOnly").addEventListener("change", event => { freeOnly = event.target.checked; renderBooks(); });
     document.querySelector("#sortBooks").addEventListener("change", renderBooks);
     document.querySelector(".view-toggle").addEventListener("click", event => {
@@ -351,6 +415,15 @@
     });
     document.body.addEventListener("submit", event => {
       if (event.target.id === "listingForm") submitListing(event);
+    });
+    document.body.addEventListener("change", async event => {
+      if (event.target.name !== "cover" || !event.target.files?.[0]) return;
+      let file = event.target.files[0];
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 5 * 1024 * 1024) { event.target.value = ""; toast("封面請使用 JPEG、PNG 或 WebP，且不超過 5 MB。", "warning"); return; }
+      file = await compressCover(file);
+      const preview = document.querySelector("#coverPreview");
+      preview.hidden = false;
+      preview.innerHTML = `<img alt="教科書封面預覽" src="${await fileAsDataUrl(file)}"><span>${escapeHtml(file.name)}</span>`;
     });
     document.querySelectorAll("dialog").forEach(dialog => dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); }));
   }
