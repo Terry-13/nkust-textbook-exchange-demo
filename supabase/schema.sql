@@ -13,6 +13,8 @@ create table if not exists public.books (
   title text not null check (char_length(title) between 1 and 120),
   author text not null default '', isbn text not null default '',
   course text not null default '',
+  subject text not null default '其他課程',
+  cover_path text not null default '',
   condition text not null check (condition in ('全新','良好','普通','有使用痕跡')),
   price integer not null default 0 check (price between 0 and 100000),
   note text not null default '' check (char_length(note) <= 1000),
@@ -22,6 +24,8 @@ create table if not exists public.books (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+alter table public.books add column if not exists subject text not null default '其他課程';
+alter table public.books add column if not exists cover_path text not null default '';
 create index if not exists books_status_created_idx on public.books (status, created_at desc);
 create index if not exists books_isbn_idx on public.books (isbn) where isbn <> '';
 create index if not exists books_course_idx on public.books (course);
@@ -128,11 +132,30 @@ grant execute on function private.is_nkust_account() to authenticated;
 revoke all on public.books, public.exchange_requests, public.book_status_history from anon;
 grant select, insert, delete on public.books to authenticated;
 revoke update on public.books from authenticated;
-grant update (title, author, isbn, course, condition, price, note, campus, status)
+grant update (title, author, isbn, course, subject, cover_path, condition, price, note, campus, status)
   on public.books to authenticated;
 grant select, insert on public.exchange_requests to authenticated;
 revoke update on public.exchange_requests from authenticated;
 grant update (message, status) on public.exchange_requests to authenticated;
 grant select on public.book_status_history to authenticated;
 grant usage, select on sequence public.book_status_history_id_seq to authenticated;
+
+-- Private textbook-cover storage: users can manage only files in their own folder.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('book-covers', 'book-covers', false, 5242880, array['image/jpeg','image/png','image/webp'])
+on conflict (id) do update set public = false, file_size_limit = 5242880,
+  allowed_mime_types = array['image/jpeg','image/png','image/webp'];
+drop policy if exists "NKUST members read textbook covers" on storage.objects;
+create policy "NKUST members read textbook covers" on storage.objects for select to authenticated
+using (bucket_id = 'book-covers' and private.is_nkust_account());
+drop policy if exists "Members upload own textbook covers" on storage.objects;
+create policy "Members upload own textbook covers" on storage.objects for insert to authenticated
+with check (bucket_id = 'book-covers' and private.is_nkust_account() and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "Members update own textbook covers" on storage.objects;
+create policy "Members update own textbook covers" on storage.objects for update to authenticated
+using (bucket_id = 'book-covers' and private.is_nkust_account() and (storage.foldername(name))[1] = auth.uid()::text)
+with check (bucket_id = 'book-covers' and private.is_nkust_account() and (storage.foldername(name))[1] = auth.uid()::text);
+drop policy if exists "Members delete own textbook covers" on storage.objects;
+create policy "Members delete own textbook covers" on storage.objects for delete to authenticated
+using (bucket_id = 'book-covers' and private.is_nkust_account() and (storage.foldername(name))[1] = auth.uid()::text);
 
