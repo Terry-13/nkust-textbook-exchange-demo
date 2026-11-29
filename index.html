@@ -94,7 +94,28 @@
       <form id="searchForm" class="search-form"><span class="search-symbol" aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="搜尋書名、ISBN、作者或課程" aria-label="搜尋教科書"><button class="search-submit" type="submit">搜尋 <span>↗</span></button></form>
       
       
-      <label class="mobile-category-filter">依學科領域篩選<select id="mobileCategory"><option value="all">全部教科書</option><option>數學</option><option>物理</option><option>化學與材料</option><option>資訊與程式</option><option>電機與電子</option><option>機械與自動化</option><option>土木與營建</option><option>化工與環境</option><option>經濟與商業</option><option>管理與行銷</option><option>會計與金融</option><option>物流與航運</option><option>語言課程</option><option>設計與創意</option><option>海洋與漁業</option><option>其他課程</option></select></label>
+      <label class="mobile-category-filter">
+  依學科領域篩選
+  <select id="mobileCategory">
+    <option value="all">全部教科書</option>
+    <option value="數學與微積分">數學</option>
+    <option value="物理">物理</option>
+    <option value="化學與材料">化學與材料</option>
+    <option value="資訊與程式">資訊與程式</option>
+    <option value="電機與電子">電機與電子</option>
+    <option value="機械與自動化">機械與自動化</option>
+    <option value="土木與營建">土木與營建</option>
+    <option value="化工與環境">化工與環境</option>
+    <option value="經濟與商業">經濟與商業</option>
+    <option value="管理與行銷">管理與行銷</option>
+    <option value="會計與金融">會計與金融</option>
+    <option value="物流與航運">物流與航運</option>
+    <option value="語言課程">語言課程</option>
+    <option value="設計與創意">設計與創意</option>
+    <option value="海洋與漁業">海洋與漁業</option>
+    <option value="其他課程">其他課程</option>
+  </select>
+</label>
       <div class="catalog-controls"><div class="filter-row" role="group" aria-label="教科書狀態篩選"><button class="chip active" data-filter="available">可交換</button><button class="chip" data-filter="reserved">洽談中</button><button class="chip" data-filter="exchanged">已交換</button><button class="chip" data-filter="all">全部刊登</button></div><div class="catalog-tools"><label class="free-filter"><input type="checkbox" id="freeOnly"> 只看免費</label><label class="sort-label" for="sortBooks">排序</label><select id="sortBooks" class="sort-select"><option value="newest">最新刊登</option><option value="price-low">價格由低到高</option><option value="title">書名 A–Z</option></select><div class="view-toggle" role="group" aria-label="切換檢視方式"><button class="view-button active" data-view="grid" aria-label="卡片檢視">▦</button><button class="view-button" data-view="list" aria-label="清單檢視">☰</button></div></div><span id="resultCount" class="result-count"></span></div>
       <section class="book-grid" id="bookGrid" aria-live="polite"></section>
       <div class="catalog-foot"><span>每一筆刊登皆由高科大信箱驗證使用者建立</span><a href="#how">了解交換方式 <span>↗</span></a></div>
