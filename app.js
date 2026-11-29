@@ -87,6 +87,30 @@
     if (!response.ok) throw new Error(data.message || data.details || data.hint || "資料讀取失敗，請稍後再試。");
     return data;
   }
+  // 向 Supabase 確認目前登入者是否為管理員
+async function refreshAdminStatus() {
+  isAdmin = false;
+
+  if (!isConfigured || !session || !schoolEmail(session.user?.email)) {
+    return;
+  }
+
+  try {
+    const result = await api("/rpc/is_admin", {
+      method: "POST",
+      body: "{}",
+      headers: {
+        "Content-Profile": "private",
+        "Accept-Profile": "private"
+      }
+    });
+
+    isAdmin = result === true;
+  } catch (error) {
+    isAdmin = false;
+    console.error("管理員身分確認失敗：", error);
+  }
+}
   function base64url(bytes) {
     let binary = "";
     bytes.forEach(byte => binary += String.fromCharCode(byte));
