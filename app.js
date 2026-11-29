@@ -223,6 +223,19 @@
     if (!isConfigured && sorting === "newest") result.sort((a,b) => String(b.id).localeCompare(String(a.id), undefined, { numeric:true }));
     return result;
   }
+  document.querySelectorAll("[data-count-category]").forEach(element => {
+  const name = element.dataset.countCategory;
+
+  const count = books.filter(book =>
+    book.status === "available" &&
+    (
+      book.subject === name ||
+      (!book.subject && subjectMatchers[name]?.test(book.course || ""))
+    )
+  ).length;
+
+  element.textContent = count;
+});
   function renderBooks() {
     const visible = visibleBooks();
     const grid = document.querySelector("#bookGrid");
