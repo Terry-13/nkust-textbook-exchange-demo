@@ -504,12 +504,18 @@ function renderCategoryCounts() {
     document.querySelectorAll("dialog").forEach(dialog => dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); }));
   }
   async function start() {
-    bindEvents();
-    await finishLogin();
-    if (session && isConfigured && !schoolEmail(session.user?.email)) saveSession(null);
-    updateAuthUI();
-    await refreshBooks();
+  bindEvents();
+  await finishLogin();
+
+  if (session && isConfigured && !schoolEmail(session.user?.email)) {
+    saveSession(null);
   }
+
+  await refreshAdminStatus();
+
+  updateAuthUI();
+  await refreshBooks();
+}
   start();
 })();
 
