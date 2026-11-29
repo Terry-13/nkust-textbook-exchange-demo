@@ -103,6 +103,7 @@ async function refreshAdminStatus() {
     });
 
     isAdmin = result === true;
+    console.log("[管理員檢查]", { result, isAdmin });
   } catch (error) {
     isAdmin = false;
     console.error("管理員身分確認失敗：", error);
@@ -424,6 +425,8 @@ function renderCategoryCounts() {
   }
  
 async function openAccount() {
+  console.log("[開啟帳戶]", { isAdmin });
+
   if (!session) return login();
 
   const dialog = document.querySelector("#accountDialog");
