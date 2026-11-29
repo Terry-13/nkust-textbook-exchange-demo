@@ -204,6 +204,41 @@
     "海洋與漁業": /海洋|漁業|水產|養殖|海洋環境/,
     "其他課程": /.*/
   };
+  // 分類名稱對照：畫面顯示名稱與資料庫分類名稱
+const categoryAliases = {
+  "數學與微積分": "數學"
+};
+
+// 計算各分類可交換書籍數量
+function renderCategoryCounts() {
+  document.querySelectorAll("[data-count-category]").forEach(element => {
+    const categoryName = element.dataset.countCategory;
+    const matcherName = categoryAliases[categoryName] || categoryName;
+
+    const count = books.filter(book => {
+      if (book.status !== "available") return false;
+
+      const subject = String(book.subject || "");
+      const course = String(book.course || "");
+
+      // 優先使用資料庫的分類欄位
+      if (subject) {
+        return subject === categoryName || subject === matcherName;
+      }
+
+      // 沒有分類資料時，才使用課程名稱判斷
+      if (categoryName === "其他課程") {
+        return !Object.entries(subjectMatchers)
+          .filter(([name]) => name !== "其他課程")
+          .some(([, matcher]) => matcher.test(course));
+      }
+
+      return subjectMatchers[matcherName]?.test(course) || false;
+    }).length;
+
+    element.textContent = count;
+  });
+}
   function matchingCategory(book) {
     if (category === "all") return true;
     const subject = String(book.subject || "");
@@ -237,6 +272,8 @@
   element.textContent = count;
 });
   function renderBooks() {
+    renderCategoryCounts();
+
     const visible = visibleBooks();
     const grid = document.querySelector("#bookGrid");
     document.querySelector("#resultCount").textContent = `找到 ${visible.length} 本`;
