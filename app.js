@@ -166,7 +166,8 @@ async function refreshAdminStatus() {
       } catch (_) { /* Local session is still cleared. */ }
     }
     saveSession(null);
-    if (show) toast("已登出");
+isAdmin = false;
+if (show) toast("已登出");
     await refreshBooks();
     updateAuthUI();
   }
