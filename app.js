@@ -17,6 +17,7 @@
   ];
   let books = [];
   let session = readSession();
+  let isAdmin = false;
   let filter = "available";
   let category = "all";
   let searchText = "";
