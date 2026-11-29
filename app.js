@@ -187,7 +187,7 @@
   }
   function saveDemoBooks() { localStorage.setItem(STORAGE_KEY, JSON.stringify(books)); }
   const subjectMatchers = {
-    "數學與微積分": /數學|微積分|統計|線性代數|工程數學/,
+    "數學": /數學|微積分|統計|線性代數|工程數學/,
     "物理": /物理|力學|電磁學|熱力學/,
     "化學與材料": /化學|材料|高分子|冶金/,
     "資訊與程式": /資訊|程式|計算機|資料結構|演算法|資料庫|網路|人工智慧|AI/,
