@@ -88,6 +88,7 @@
     return data;
   }
   // 向 Supabase 確認目前登入者是否為管理員
+
 async function refreshAdminStatus() {
   isAdmin = false;
 
@@ -98,11 +99,7 @@ async function refreshAdminStatus() {
   try {
     const result = await api("/rpc/is_admin", {
       method: "POST",
-      body: "{}",
-      headers: {
-        "Content-Profile": "private",
-        "Accept-Profile": "private"
-      }
+      body: "{}"
     });
 
     isAdmin = result === true;
@@ -111,6 +108,7 @@ async function refreshAdminStatus() {
     console.error("管理員身分確認失敗：", error);
   }
 }
+
   function base64url(bytes) {
     let binary = "";
     bytes.forEach(byte => binary += String.fromCharCode(byte));
