@@ -698,15 +698,11 @@ async function openAccount() {
           // 第一步：呼叫 private.admin_delete_book
           // 資料庫會檢查管理員權限，並 CASCADE 刪除相關資料
           const coverPath = await api("/rpc/admin_delete_book", {
-            method: "POST",
-            body: JSON.stringify({
-              p_book_id: bookId
-            }),
-            headers: {
-              "Content-Profile": "private",
-              "Accept-Profile": "private"
-            }
-          });
+  method: "POST",
+  body: JSON.stringify({
+    p_book_id: bookId
+  })
+});
 
           // 第二步：刪除 Storage 封面
           // 資料庫刪除成功後才刪除圖片，避免資料庫失敗卻先刪掉封面
